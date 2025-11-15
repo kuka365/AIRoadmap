@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Strategy Board for Middle East Financial Services</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for a professional look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f9; /* Soft light blue/gray background */
+        }
+        
+        /* Filter checkbox styling for selected state */
+        .filter-checkbox:checked + .label-style {
+            background-color: #0d9488; /* Teal-600 */
+            border-color: #0d9488;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(13, 148, 136, 0.3), 0 2px 4px -2px rgba(13, 148, 136, 0.1);
+        }
+        .label-style {
+            transition: all 0.2s;
+            white-space: nowrap; /* Prevent filter names from wrapping */
+        }
+        
+        /* Enhanced Card Aesthetics */
+        .card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            border: 1px solid #e5e7eb;
+            background: linear-gradient(145deg, #ffffff, #fcfdff); /* Subtle white gradient */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* Default subtle lift */
+            transform-origin: center;
+        }
+        .card:hover {
+            box-shadow: 0 15px 25px -5px rgba(13, 148, 136, 0.2), 0 10px 10px -5px rgba(13, 148, 136, 0.05); /* Stronger soft teal glow on hover */
+            border-color: #14b8a6; /* Highlight border color on hover */
+            transform: translateY(-4px); /* More pronounced lift */
+        }
+        
+        /* Mobile adjustment for filters */
+        @media (max-width: 1024px) {
+            #filters-container {
+                position: static;
+                width: 100%;
+                border-bottom: 1px solid #e2e8f0;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <div class="max-w-7xl mx-auto p-4 lg:p-8">
+        <!-- Header: More Impactful for LinkedIn -->
+        <header class="mb-10">
+            <h1 class="text-4xl sm:text-5xl font-black text-gray-900 leading-tight">AI Strategic Roadmap: Financial Services (MENA)</h1>
+            <p class="mt-3 text-xl text-gray-600 border-l-4 border-teal-500 pl-4">Interactive roadmap for core and emerging AI tool adoption based on regional maturity, business value, and strategic action.</p>
+        </header>
+
+        <div class="lg:flex lg:space-x-8">
+            <!-- Filter Sidebar (Left) -->
+            <aside id="filters-container" class="lg:w-1/4 p-5 mb-8 lg:mb-0 bg-white shadow-xl rounded-2xl border border-gray-200 sticky top-4 self-start">
+                <h3 class="text-xl font-extrabold text-gray-800 mb-4 border-b pb-3">Strategic Filters</h3>
+
+                <div class="space-y-6">
+                    <!-- Maturity Filter -->
+                    <div>
+                        <h4 class="font-semibold text-gray-700 mb-3">Maturity Level</h4>
+                        <div id="maturity-filter" class="flex flex-wrap gap-2">
+                            <!-- Checkboxes will be inserted here by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Cost-Value Filter -->
+                    <div>
+                        <h4 class="font-semibold text-gray-700 mb-3">Cost-Value Ratio</h4>
+                        <div id="value-filter" class="flex flex-wrap gap-2">
+                            <!-- Checkboxes will be inserted here by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Strategic Action Filter -->
+                    <div>
+                        <h4 class="font-semibold text-gray-700 mb-3">Strategic Action</h4>
+                        <div id="action-filter" class="flex flex-wrap gap-2">
+                            <!-- Checkboxes will be inserted here by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <button id="reset-button" class="mt-8 w-full py-3 px-4 bg-gray-100 text-gray-700 font-bold rounded-xl hover:bg-gray-200 transition duration-150 border border-gray-300">
+                    Clear All Filters
+                </button>
+            </aside>
+
+            <!-- Strategy Board Cards (Right) -->
+            <main class="lg:w-3/4">
+                <div id="strategy-board-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Cards will be inserted here by JS -->
+                </div>
+                <div id="no-results" class="hidden text-center p-12 bg-white rounded-xl shadow-lg mt-8">
+                    <p class="text-xl text-gray-500 font-medium">No AI tools match the selected filters. Try broadening your criteria.</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Data structure containing the AI tools summary
+        const AI_TOOLS = [
+            {
+                name: "Anti-Money Laundering (AML) & Fraud Detection",
+                maturity: "High/Scaling",
+                value: "High Value & ROI",
+                action: "Adopt",
+                barriers: "Need for high-quality data and labeled examples for training. Criminals constantly evolve their tactics. Integrating AI with legacy IT systems.",
+                description: "Replacing traditional rules-based systems. Deployed for continuous, real-time transaction monitoring.",
+                icon: `<svg class="w-6 h-6 mr-3 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2l4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.001 12.001 0 0012 21a12.001 12.001 0 008.618-18.016z"></path></svg>`
+            },
+            {
+                name: "Automated Regulatory Compliance & Reporting",
+                maturity: "High/Scaling",
+                value: "High Value & ROI",
+                action: "Adopt",
+                barriers: "Strict regulatory demands require transparency and auditability. Need for internal governance committees coordinating compliance, IT, and legal.",
+                description: "Driven by strict local tax and AML standards, particularly in the UAE. Ensures 24/7 adherence to evolving statutory obligations.",
+                icon: `<svg class="w-6 h-6 mr-3 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13m-12 1h12M9 19c-1.38 0-2.5-1.12-2.5-2.5S7.62 14 9 14s2.5 1.12 2.5 2.5S10.38 19 9 19zM21 17c-1.38 0-2.5-1.12-2.5-2.5S19.62 12 21 12s2.5 1.12 2.5 2.5S22.38 17 21 17zM14.5 5.5c0-1.38-1.12-2.5-2.5-2.5S9.5 4.12 9.5 5.5S10.62 8 12 8s2.5-1.12 2.5-2.5z"></path></svg>`
+            },
+            {
+                name: "Intelligent Credit Scoring & Lending",
+                maturity: "Medium",
+                value: "High Value",
+                action: "Adopt",
+                barriers: "Risk of algorithmic bias leading to non-compliant decisions. Dependence on high-quality and available data.",
+                description: "Actively developing predictive models using behavioral analytics and non-traditional indicators to accelerate loan processing.",
+                icon: `<svg class="w-6 h-6 mr-3 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>`
+            },
+            {
+                name: "Conversational AI / Customer Experience",
+                maturity: "Medium to High",
+                value: "High Value",
+                action: "Adopt",
+                barriers: "Difficulty in building trust with customers. Requires sufficient talent to train and fine-tune multilingual (Arabic-first) models.",
+                description: "Moving from basic interfaces to context-aware systems capable of detecting sentiment and handling complex journeys (e.g., dynamic KYC).",
+                icon: `<svg class="w-6 h-6 mr-3 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 4v-4z"></path></svg>`
+            },
+            {
+                name: "Hyper-Personalization & Predictive Banking",
+                maturity: "Medium to High",
+                value: "High Value",
+                action: "Adopt",
+                barriers: "Requires handling vast amounts of data. Emerging regulatory focus on algorithmic accountability and data privacy/consent.",
+                description: "Focused on delivering 'next-best-action' recommendations and anticipating customer needs (e.g., pre-empting churn, financial nudges).",
+                icon: `<svg class="w-6 h-6 mr-3 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4M17 3v4M3 17h4m6-12h2m-2 4h2m-4 8h2m-2 4h2M17 17h4m-4 4h4M7 7h.01M17 7h.01M7 17h.01M17 17h.01M14 8c-1.104 0-2 .896-2 2s.896 2 2 2 2-.896 2-2-.896-2-2-2z"></path></svg>`
+            },
+            {
+                name: "Generative AI (GenAI)",
+                maturity: "Emerging/Pilot Phase",
+                value: "High Potential",
+                action: "Adopt/Monitor",
+                barriers: "Widespread pilot programs exist, but full-scale value is rare due to infrastructure, governance, and talent bottlenecks. Limited AI literacy among staff.",
+                description: "Automates report generation (like SARs) and initial risk assessments. Supports human bankers via co-pilot features, aiding faster decision-making.",
+                icon: `<svg class="w-6 h-6 mr-3 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0l-1.4-1.4a2 2 0 010-2.828l2.828-2.828a2 2 0 012.828 0L12 4.172l1.4-1.4a2 2 0 012.828 0L19 4.172a2 2 0 010 2.828L17 7m-7 4h4"></path></svg>`
+            },
+            {
+                name: "Agentic AI",
+                maturity: "Nascent",
+                value: "Transformative Potential",
+                action: "Monitor",
+                barriers: "Requires significant capability building and robust governance to manage autonomous action and ensure responsible frameworks.",
+                description: "Enables autonomous agents to complete complex tasks in real-time financial decision-making and customer support.",
+                icon: `<svg class="w-6 h-6 mr-3 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9h-3a8 8 0 01-8-8c0-1.013.29-1.968.8-2.828M12 21c-2.31 0-4.51-.5-6.43-1.4l-1.4 1.4M12 21v-3a8 8 0 00-8-8c-1.013 0-1.968.29-2.828.8l-1.4-1.4M12 3a9 9 0 019 9"></path></svg>`
+            },
+        ];
+
+        // Unique values for filtering
+        const FILTERS = {
+            maturity: [...new Set(AI_TOOLS.map(t => t.maturity))],
+            value: [...new Set(AI_TOOLS.map(t => t.value))],
+            action: [...new Set(AI_TOOLS.map(t => t.action))],
+        };
+
+        // --- ENHANCED PROFESSIONAL COLOR PALETTE ---
+        const maturityColors = {
+            "High/Scaling": "bg-emerald-600 text-white",
+            "Medium to High": "bg-lime-500 text-gray-900",
+            "Medium": "bg-yellow-500 text-gray-900",
+            "Emerging/Pilot Phase": "bg-orange-500 text-white",
+            "Nascent": "bg-red-600 text-white",
+        };
+
+        const valueColors = {
+            "High Value & ROI": "bg-teal-700 text-white",
+            "High Value": "bg-cyan-600 text-white",
+            "High Potential": "bg-sky-600 text-white",
+            "Transformative Potential": "bg-indigo-700 text-white",
+        };
+        
+        const actionColors = {
+            "Adopt": "bg-green-700 text-white font-bold shadow-lg",
+            "Adopt/Monitor": "bg-amber-500 text-gray-900 font-bold shadow-lg",
+            "Monitor": "bg-slate-500 text-white font-bold shadow-lg",
+        };
+        // --- END ENHANCED COLOR PALETTE ---
+
+
+        const state = {
+            activeMaturity: new Set(),
+            activeValue: new Set(),
+            activeAction: new Set(),
+        };
+
+        // --- UI Rendering Functions ---
+
+        /** Renders a single AI tool card HTML structure */
+        function renderCard(tool) {
+            const maturityClass = maturityColors[tool.maturity] || "bg-gray-200 text-gray-800";
+            const valueClass = valueColors[tool.value] || "bg-gray-200 text-gray-800";
+            // Use the specific class which includes font-bold and shadow-lg
+            const actionClass = actionColors[tool.action] || "bg-gray-200 text-gray-800";
+            
+            // Determine icon color based on its strategic position
+            let iconColor = 'text-gray-500';
+            if (tool.action === 'Adopt') iconColor = 'text-green-700';
+            else if (tool.action === 'Adopt/Monitor') iconColor = 'text-amber-500';
+            else if (tool.action === 'Monitor') iconColor = 'text-red-500';
+
+
+            // Re-render the tool icon with the dynamic color
+            const updatedIcon = tool.icon.replace(/text-[\w-]+/, iconColor);
+
+
+            return `
+                <div class="card p-6 bg-white rounded-2xl shadow-xl transform hover:shadow-2xl hover:translate-y-[-4px]">
+                    <div class="flex items-center mb-4">
+                        ${updatedIcon}
+                        <h2 class="text-xl font-extrabold text-gray-900">${tool.name}</h2>
+                    </div>
+                    
+                    <p class="text-gray-600 text-sm mb-4">${tool.description}</p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <!-- Maturity -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-500">Maturity:</span>
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full ${maturityClass}">${tool.maturity}</span>
+                        </div>
+                        
+                        <!-- Value -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-500">Cost-Value:</span>
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full ${valueClass}">${tool.value}</span>
+                        </div>
+
+                        <!-- Strategic Action -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-500">Action:</span>
+                            <span class="px-4 py-1 text-sm rounded-lg ${actionClass}">${tool.action}</span>
+                        </div>
+                    </div>
+
+                    <!-- Barriers -->
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <h3 class="text-xs font-semibold uppercase text-red-500 mb-2">Key Barrier</h3>
+                        <p class="text-xs text-gray-500 italic">${tool.barriers}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        /** Renders the entire grid of cards based on the filtered list */
+        function renderBoard(tools) {
+            const grid = document.getElementById('strategy-board-grid');
+            const noResults = document.getElementById('no-results');
+            grid.innerHTML = tools.map(renderCard).join('');
+
+            if (tools.length === 0) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+            }
+        }
+        
+        /** Renders the filter checkboxes for a given category (Maturity, Value, Action) */
+        function renderFilters() {
+            Object.keys(FILTERS).forEach(key => {
+                const container = document.getElementById(`${key}-filter`);
+                if (!container) return;
+
+                const filterItems = FILTERS[key].map(value => {
+                    const id = `${key}-${value.replace(/[^a-zA-Z0-9]/g, '-')}`;
+                    return `
+                        <div>
+                            <input type="checkbox" id="${id}" data-filter-type="${key}" data-filter-value="${value}" class="hidden filter-checkbox">
+                            <label for="${id}" class="label-style cursor-pointer inline-block px-3 py-1 text-sm font-medium rounded-full border border-gray-300 text-gray-700 bg-gray-50 hover:bg-teal-50 hover:border-teal-400">
+                                ${value}
+                            </label>
+                        </div>
+                    `;
+                }).join('');
+                container.innerHTML = filterItems;
+            });
+        }
+
+
+        // --- Filtering Logic ---
+
+        /** Updates the state and re-renders the board */
+        function filterTools() {
+            const { activeMaturity, activeValue, activeAction } = state;
+
+            const filtered = AI_TOOLS.filter(tool => {
+                const maturityMatch = activeMaturity.size === 0 || activeMaturity.has(tool.maturity);
+                const valueMatch = activeValue.size === 0 || activeValue.has(tool.value);
+                const actionMatch = activeAction.size === 0 || activeAction.has(tool.action);
+                
+                return maturityMatch && valueMatch && actionMatch;
+            });
+
+            renderBoard(filtered);
+        }
+
+        /** Handles checkbox change events */
+        function handleFilterChange(event) {
+            const checkbox = event.target;
+            if (!checkbox.classList.contains('filter-checkbox')) return;
+            
+            const type = checkbox.getAttribute('data-filter-type');
+            const value = checkbox.getAttribute('data-filter-value');
+            
+            const activeSet = state[`active${type.charAt(0).toUpperCase() + type.slice(1)}`];
+
+            if (checkbox.checked) {
+                activeSet.add(value);
+            } else {
+                activeSet.delete(value);
+            }
+
+            filterTools();
+        }
+
+        /** Resets all filters */
+        function resetFilters() {
+            state.activeMaturity.clear();
+            state.activeValue.clear();
+            state.activeAction.clear();
+
+            document.querySelectorAll('.filter-checkbox').forEach(cb => {
+                cb.checked = false;
+            });
+
+            filterTools();
+        }
+
+
+        // --- Initialization ---
+
+        function init() {
+            renderFilters();
+            renderBoard(AI_TOOLS); // Initial render showing all tools
+
+            // Attach event listeners to the filter containers
+            document.getElementById('maturity-filter').addEventListener('change', handleFilterChange);
+            document.getElementById('value-filter').addEventListener('change', handleFilterChange);
+            document.getElementById('action-filter').addEventListener('change', handleFilterChange);
+            
+            // Attach event listener to the reset button
+            document.getElementById('reset-button').addEventListener('click', resetFilters);
+        }
+
+        // Initialize the board when the window loads
+        window.onload = init;
+    </script>
+
+</body>
+</html>
